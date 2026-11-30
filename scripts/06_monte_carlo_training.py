@@ -1,91 +1,10 @@
 #!/usr/bin/env python3
-"""
-Original sequence-split training script. See SETUP.md for patient-held-out validation.
+"""Original DeepTCR_SS sequence-level training script.
 
-Script 06: DeepTCR Monte Carlo Cross-Validation Training
-=========================================================
-
-This script corresponds to Cell 87 (the final training cell) of the Untitled1.ipynb notebook.
-
-PURPOSE:
---------
-This is the MAIN TRAINING SCRIPT that implements 100-fold Monte Carlo Cross-Validation
-using the DeepTCR framework to predict immunotherapy response from TCR repertoires.
-
-WHAT IS MONTE CARLO CROSS-VALIDATION?
---------------------------------------
-Instead of a single train/test split (which could be lucky or unlucky), Monte Carlo CV:
-1. Randomly splits data into train/test sets (e.g., 75%/25%)
-2. Trains a new model on this split
-3. Evaluates on the test set
-4. Repeats this process N times (N=100 in our case)
-5. Final performance = average across all 100 folds
-
-Benefits:
-- More robust estimate of model performance
-- Reduces variance from single split
-- Tests generalization across many random scenarios
-- Standard practice for medical ML applications
-
-DEEP LEARNING ARCHITECTURE:
----------------------------
-DeepTCR implements:
-1. **Embedding Layer**: Converts sequences → dense 128-D vectors
-2. **Attention Mechanism**: Learns to focus on important sequences
-   - 64 attention concepts (clusters of similar sequences)
-   - Assigns weight to each sequence (importance score)
-3. **Aggregation**: Weighted average → single patient vector
-4. **Classification**: Dense layers → binary prediction (Responder/Non-Responder)
-
-MULTIPLE INSTANCE LEARNING (MIL):
----------------------------------
-Standard ML: One sample → One label
-Our problem: Many sequences (bag) → One patient label
-
-Example:
-- Patient has 50,000 TCR sequences
-- But only ~100 might recognize tumor
-- Model must learn which sequences matter
-- Attention mechanism solves this!
-
-M3 MACBOOK OPTIMIZATION:
-------------------------
-This script is optimized for Apple Silicon:
-- Uses all available CPU cores
-- Efficient memory management
-- Progress monitoring
-- Checkpoint saving
-- Can resume if interrupted
-
-TRAINING PARAMETERS:
---------------------
-- Folds: 100 (can be reduced for faster testing)
-- Test size: 0.25 (25% held out each fold)
-- Epochs: 10+ (early stopping may terminate earlier)
-- Batch size: 32 (balance between speed and memory)
-- Network size: 'small' (faster training, good for ~200k sequences)
-
-EXPECTED RUNTIME:
------------------
-On M3 MacBook:
-- Per fold: ~10-40 minutes (depending on early stopping)
-- 10 folds: ~2-7 hours
-- 100 folds: ~17-67 hours (1-3 days)
-
-Recommendation: Start with 10 folds for testing, then run 100 folds overnight
-
-OUTPUTS:
---------
-1. Trained models (100 models saved)
-2. Predictions for each fold
-3. Performance metrics (AUC, accuracy, loss)
-4. Attention weights (which sequences are important)
-5. Training logs and plots
-
-All outputs saved to: ../models/DeepTCR_MonteCarlo_Results/
-
-Author: Converted from Untitled1.ipynb
-Date: December 24, 2025
+Records from the same patients can appear in both sides of this split. This is
+not a held-out-patient evaluation. The report's 0.754 summarizes test-epoch
+entries and must not be described as 100 independent patient-level scores.
+See SETUP.md and the immutable January snapshot for the historical context.
 """
 
 import os
@@ -192,7 +111,7 @@ try:
     PID_FILE = os.path.join(DATA_PROCESSED, "patient_ids.npy")
 
     y_labels = np.load(Y_FILE)
-    patient_ids = df['patient_id'].to_numpy(dtype=str)
+    patient_ids = np.load(PID_FILE, allow_pickle=True)
 
     print(f"✅ Labels loaded: {y_labels.shape}")
     print(f"✅ Patient IDs loaded: {patient_ids.shape}")

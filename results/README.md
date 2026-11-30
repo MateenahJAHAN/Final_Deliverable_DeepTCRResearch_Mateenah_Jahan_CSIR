@@ -1,12 +1,5 @@
-# Study results
+# Original traineeship outputs
 
-| Output | What it contains |
-| --- | --- |
-| [Paper and supplement](../paper/main.pdf) | Study question, cohort, analysis, measured results and limitations |
-| [Presentation](DeepTCR_Results_Presentation.pptx) | Patient-level discrimination, controls and repertoire composition |
-| [Partition-level estimates](../validation/repeated-patient-cv/repeat_results.csv) | Both classifiers on every declared partition |
-| [Fixed-partition estimates](../validation/patient-grouped-deeptcr/aggregate_results.json) | Five held-out folds, conditional bootstrap interval and shuffled-training-label control |
-| [Counting-unit comparison](../validation/source-cohort/composition-sensitivity.json) | Each paired-row and beta-contig baseline fit |
-| [Cluster occupancy](../validation/source-cohort/cluster-occupancy.csv) | Within-patient cluster shares averaged by response group |
+These are the January sequence-analysis artifacts, preserved unchanged from the historical record. The reported AUROC 0.754 averages test-epoch entries; it is not the mean of 100 independent patient-held-out folds. Saved attention weights and derived rankings trace to a random fallback, so they do not identify biological response motifs.
 
-The [trainee-analysis archive](../archive/trainee-analysis/README.md) identifies historical outputs that are unsuitable for patient prediction or sequence attribution.
+Read the [January report](../paper/main.pdf), [figure provenance](../figures/paper_final/README.md), or the separate [patient-held-out follow-up](https://github.com/MateenahJAHAN/Final_Deliverable_DeepTCRResearch_Mateenah_Jahan_CSIR/tree/8e7903997de2c015feef20ddb76434bcfae7b442/results/README.md). The original output filenames describe what the scripts wrote, not validation of their biological interpretation.
